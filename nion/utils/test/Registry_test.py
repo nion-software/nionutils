@@ -26,6 +26,21 @@ class TestConverter(unittest.TestCase):
         Registry.unregister_component(o)
         self.assertIsNone(Registry.get_component("one"))
 
+    def test_unregistering_component_without_types_reports_its_types(self) -> None:
+        o = object()
+        unregistered: list[tuple[object, set[str]]] = list()
+        listener = Registry.listen_component_unregistered_event(
+            lambda component, component_types: unregistered.append((component, set(component_types)))
+        )
+        try:
+            Registry.register_component(o, {"one", "two"})
+            Registry.unregister_component(o)
+        finally:
+            listener.close()
+        self.assertEqual([(o, {"one", "two"})], unregistered)
+        self.assertIsNone(Registry.get_component("one"))
+        self.assertIsNone(Registry.get_component("two"))
+
 
 if __name__ == '__main__':
     logging.getLogger().setLevel(logging.DEBUG)

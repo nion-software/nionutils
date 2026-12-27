@@ -39,6 +39,25 @@ class TestGeometryClass(unittest.TestCase):
         p2 = Geometry.IntPoint(x=0, y=2)
         self.assertNotEqual(p1, p2)
 
+    def test_geometry_compare_to_other_types(self) -> None:
+        values = (
+            Geometry.IntPoint(y=1, x=2),
+            Geometry.IntSize(height=1, width=2),
+            Geometry.IntRect.from_tlhw(0, 0, 1, 2),
+            Geometry.FloatPoint(y=1.0, x=2.0),
+            Geometry.FloatSize(height=1.0, width=2.0),
+            Geometry.FloatRect.from_tlhw(0.0, 0.0, 1.0, 2.0),
+        )
+        others = (None, object(), 42, "geometry", (1,), ("a", "b"))
+        for value in values:
+            for other in others:
+                with self.subTest(value=value, other=other):
+                    self.assertFalse(value == other)
+                    self.assertTrue(value != other)
+        # Tuple comparison still works as before.
+        self.assertEqual(Geometry.IntPoint(y=1, x=2), (1, 2))
+        self.assertEqual(Geometry.FloatSize(height=1.0, width=2.0), (1.0, 2.0))
+
     def test_rect_intersects(self) -> None:
         r1 = Geometry.IntRect.from_tlbr(10,10,20,30)
         r2 = Geometry.IntRect.from_tlbr(0, 15, 30, 25)

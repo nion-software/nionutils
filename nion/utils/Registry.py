@@ -63,7 +63,7 @@ class ComponentManager(metaclass=Singleton):
         self.component_registered_event.fire(component, component_types)
 
     def unregister(self, component: _ComponentType, component_types: typing.Optional[typing.Set[str]] = None) -> None:
-        actual_component_types = component_types if component_types is not None else self.__component_types.get(component, set())
+        actual_component_types = set(component_types) if component_types is not None else set(self.__component_types.get(component, set()))
         for component_type in actual_component_types:
             assert component in self.__components_by_type.get(component_type, set())
         for component_type in actual_component_types:

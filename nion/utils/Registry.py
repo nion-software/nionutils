@@ -119,9 +119,18 @@ def unregister_component(component: _ComponentType, component_types: typing.Opti
     ComponentManager().unregister(component, component_types)
 
 
-def listen_component_registered_event(listener_fn: typing.Callable[[_ComponentType, typing.Set[str]], None]) -> Event.EventListener:
-    """Add a listener for the component registered event."""
-    return ComponentManager().component_registered_event.listen(listener_fn)
+def listen_component_registered_event(listener_fn: typing.Callable[[_ComponentType, typing.Set[str]], None], *,
+                                      replay_existing: typing.Optional[str] = None) -> Event.EventListener:
+    """Listen for future registrations of all types.
+
+    If replay_existing is a component type, immediately call only the new listener
+    for each existing component of that type, passing the requested type alone.
+    """
+    listener = ComponentManager().component_registered_event.listen(listener_fn)
+    if replay_existing is not None:
+        for component in get_components_by_type(replay_existing):
+            listener.call(component, {replay_existing})
+    return listener
 
 
 def listen_component_unregistered_event(listener_fn: typing.Callable[[_ComponentType, typing.Set[str]], None]) -> Event.EventListener:
@@ -130,5 +139,9 @@ def listen_component_unregistered_event(listener_fn: typing.Callable[[_Component
 
 
 def fire_existing_component_registered_events(component_type: str) -> None:
+    """Broadcast existing components to all listeners.
+
+    To initialize just one listener, use listen_component_registered_event with replay_existing.
+    """
     for component in get_components_by_type(component_type):
         ComponentManager().component_registered_event.fire(component, {component_type})

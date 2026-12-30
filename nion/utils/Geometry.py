@@ -401,16 +401,18 @@ class IntPoint:
         return self.__y
 
     def __eq__(self, other: typing.Any) -> bool:
-        if other is not None:
+        try:
             other = IntPoint.make(other)
-            return bool((self.__x == other.x) and (self.__y == other.y))
-        return False
+        except (TypeError, ValueError, IndexError, OverflowError):
+            return False
+        return bool((self.__x == other.x) and (self.__y == other.y))
 
     def __ne__(self, other: typing.Any) -> bool:
-        if other is not None:
+        try:
             other = IntPoint.make(other)
-            return bool((self.__x != other.x) or (self.__y != other.y))
-        return True
+        except (TypeError, ValueError, IndexError, OverflowError):
+            return True
+        return bool((self.__x != other.x) or (self.__y != other.y))
 
     def __neg__(self) -> IntPoint:
         return IntPoint(y=-self.__y, x=-self.__x)
@@ -517,16 +519,18 @@ class IntSize:
         return self.__height
 
     def __eq__(self, other: typing.Any) -> bool:
-        if other is not None:
+        try:
             other = IntSize.make(other)
-            return bool((self.__width == other.width) and (self.__height == other.height))
-        return False
+        except (TypeError, ValueError, IndexError, OverflowError):
+            return False
+        return bool((self.__width == other.width) and (self.__height == other.height))
 
     def __ne__(self, other: typing.Any) -> bool:
-        if other is not None:
+        try:
             other = IntSize.make(other)
-            return bool((self.__width != other.width) or (self.__height != other.height))
-        return True
+        except (TypeError, ValueError, IndexError, OverflowError):
+            return True
+        return bool((self.__width != other.width) or (self.__height != other.height))
 
     def __neg__(self) -> IntSize:
         return IntSize(-self.__height, -self.__width)
@@ -691,16 +695,18 @@ class IntRect:
         return slice(self.top, self.bottom), slice(self.left, self.right)
 
     def __eq__(self, other: typing.Any) -> bool:
-        if other is not None:
+        try:
             other = IntRect.make(other)
-            return bool((self.__origin == other.origin) and (self.__size == other.size))
-        return False
+        except (TypeError, ValueError, IndexError, OverflowError):
+            return False
+        return bool((self.__origin == other.origin) and (self.__size == other.size))
 
     def __ne__(self, other: typing.Any) -> bool:
-        if other is not None:
+        try:
             other = IntRect.make(other)
-            return bool((self.__origin != other.origin) or (self.__size != other.size))
-        return True
+        except (TypeError, ValueError, IndexError, OverflowError):
+            return True
+        return bool((self.__origin != other.origin) or (self.__size != other.size))
 
     @typing.overload
     def __getitem__(self, index: typing.Literal[0]) -> PointIntTuple: ...
@@ -818,16 +824,18 @@ class FloatPoint:
         return self.__y
 
     def __eq__(self, other: typing.Any) -> bool:
-        if other is not None:
+        try:
             other = FloatPoint.make(other)
-            return bool((self.__x == other.x) and (self.__y == other.y))
-        return False
+        except (TypeError, ValueError, IndexError, OverflowError):
+            return False
+        return bool((self.__x == other.x) and (self.__y == other.y))
 
     def __ne__(self, other: typing.Any) -> bool:
-        if other is not None:
+        try:
             other = FloatPoint.make(other)
-            return bool((self.__x != other.x) or (self.__y != other.y))
-        return True
+        except (TypeError, ValueError, IndexError, OverflowError):
+            return True
+        return bool((self.__x != other.x) or (self.__y != other.y))
 
     def __neg__(self) -> FloatPoint:
         return FloatPoint(y=-self.__y, x=-self.__x)
@@ -960,16 +968,18 @@ class FloatSize:
         return self.__height
 
     def __eq__(self, other: typing.Any) -> bool:
-        if other is not None:
+        try:
             other = FloatSize.make(other)
-            return bool((self.__width == other.width) and (self.__height == other.height))
-        return False
+        except (TypeError, ValueError, IndexError, OverflowError):
+            return False
+        return bool((self.__width == other.width) and (self.__height == other.height))
 
     def __ne__(self, other: typing.Any) -> bool:
-        if other is not None:
+        try:
             other = FloatSize.make(other)
-            return bool((self.__width != other.width) or (self.__height != other.height))
-        return True
+        except (TypeError, ValueError, IndexError, OverflowError):
+            return True
+        return bool((self.__width != other.width) or (self.__height != other.height))
 
     def __neg__(self) -> FloatSize:
         return FloatSize(-self.__height, -self.__width)
@@ -1140,16 +1150,18 @@ class FloatRect:
         return FloatPoint(y=(self.top + self.bottom) / 2, x=(self.left + self.right) / 2)
 
     def __eq__(self, other: typing.Any) -> bool:
-        if other is not None:
+        try:
             other = FloatRect.make(other)
-            return bool((self.__origin == other.origin) and (self.__size == other.size))
-        return False
+        except (TypeError, ValueError, IndexError, OverflowError):
+            return False
+        return bool((self.__origin == other.origin) and (self.__size == other.size))
 
     def __ne__(self, other: typing.Any) -> bool:
-        if other is not None:
+        try:
             other = FloatRect.make(other)
-            return bool((self.__origin != other.origin) or (self.__size != other.size))
-        return True
+        except (TypeError, ValueError, IndexError, OverflowError):
+            return True
+        return bool((self.__origin != other.origin) or (self.__size != other.size))
 
     @typing.overload
     def __getitem__(self, index: typing.Literal[0]) -> PointFloatTuple: ...

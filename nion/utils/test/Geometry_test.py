@@ -39,6 +39,34 @@ class TestGeometryClass(unittest.TestCase):
         p2 = Geometry.IntPoint(x=0, y=2)
         self.assertNotEqual(p1, p2)
 
+    def test_equality_with_unrelated_types(self) -> None:
+        values = (
+            Geometry.IntPoint(y=1, x=2),
+            Geometry.IntSize(h=1, w=2),
+            Geometry.IntRect((1, 2), (3, 4)),
+            Geometry.FloatPoint(y=1.0, x=2.0),
+            Geometry.FloatSize(h=1.0, w=2.0),
+            Geometry.FloatRect((1.0, 2.0), (3.0, 4.0)),
+        )
+        unrelated = (None, 0, 1.5, "red", [], {}, object())
+        for value in values:
+            for other in unrelated:
+                with self.subTest(value=value, other=other):
+                    self.assertFalse(value == other)
+                    self.assertFalse(other == value)
+                    self.assertTrue(value != other)
+                    self.assertTrue(other != value)
+                    self.assertFalse(value.__eq__(other))
+                    self.assertTrue(value.__ne__(other))
+
+    def test_equality_with_supported_tuple_types(self) -> None:
+        self.assertEqual(Geometry.IntPoint(y=1, x=2), (1, 2))
+        self.assertEqual(Geometry.IntSize(h=1, w=2), (1, 2))
+        self.assertEqual(Geometry.IntRect((1, 2), (3, 4)), ((1, 2), (3, 4)))
+        self.assertEqual(Geometry.FloatPoint(y=1.0, x=2.0), (1.0, 2.0))
+        self.assertEqual(Geometry.FloatSize(h=1.0, w=2.0), (1.0, 2.0))
+        self.assertEqual(Geometry.FloatRect((1.0, 2.0), (3.0, 4.0)), ((1.0, 2.0), (3.0, 4.0)))
+
     def test_rect_intersects(self) -> None:
         r1 = Geometry.IntRect.from_tlbr(10,10,20,30)
         r2 = Geometry.IntRect.from_tlbr(0, 15, 30, 25)
